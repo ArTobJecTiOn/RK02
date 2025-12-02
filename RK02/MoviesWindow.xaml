@@ -1,0 +1,42 @@
+﻿<Window x:Class="RK02.MoviesWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:RK02"
+        mc:Ignorable="d"
+              Title="Movies List" Height="450" Width="800" FontFamily="Times New Roman" Background="#FFFFFF">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <TextBlock Text="Список фильмов" FontSize="24" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,10"/>
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+            <TextBlock x:Name="UserInfoText" Margin="0,0,10,0" VerticalAlignment="Center"/>
+            <Button x:Name="LogoutButton" Content="Выйти" Background="Red" Click="LogoutButton_Click"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,8,0,8">
+            <Label Content="Жанр:" VerticalAlignment="Center"/>
+            <ComboBox x:Name="GenreComboBox" Width="150" Margin="4,0" SelectionChanged="GenreComboBox_SelectionChanged"/>
+            <Label Content="Поиск:" VerticalAlignment="Center" Margin="8,0,0,0"/>
+            <TextBox x:Name="SearchBox" Width="200" Margin="4,0" TextChanged="SearchBox_TextChanged"/>
+            <Button x:Name="SearchButton" Content="Найти" Width="80" Margin="8,0" Click="SearchButton_Click"/>
+            <Button x:Name="AddButton" Content="Добавить" Width="80" Margin="8,0" Background="#7FFF00" Click="AddButton_Click"/>
+            <Button x:Name="DeleteButton" Content="Удалить" Width="80" Margin="8,0" Background="#FF4500" Click="DeleteButton_Click"/>
+        </StackPanel>
+        <DataGrid x:Name="MoviesDataGrid" Grid.Row="2" AutoGenerateColumns="False" CanUserAddRows="False" IsReadOnly="True">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Id" Binding="{Binding Id}" Width="50"/>
+                <DataGridTextColumn Header="Название" Binding="{Binding Title}" Width="*"/>
+                <DataGridTextColumn Header="Жанр" Binding="{Binding Genre.Name}" Width="*"/>
+                <DataGridTextColumn Header="Год" Binding="{Binding Year}" Width="*"/>
+                <DataGridTextColumn Header="Рейтинг" Binding="{Binding Rating}" Width="50"/>
+            </DataGrid.Columns>
+            
+        </DataGrid>
+    </Grid>
+</Window>
